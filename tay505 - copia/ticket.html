@@ -1,0 +1,54 @@
+<div 
+style="background-color:#85da86; padding:20px; border-radius:10px; width:350px; margin:auto; font-family:sans-serif;">
+    <h2 style="text-align:center;">Ticket de Compra</h2>
+    <p>Selecciona los productos que deseas:</p>
+    <ul style="list-style:none; padding:0;">
+        <li style="margin-bottom:10px;">
+            <input type="checkbox" data-precio="10" onchange="
+                total=parseFloat(totalSpan.innerText);
+                this.checked ? total+=10 : total-=10;
+                totalSpan.innerText=total;
+            "> <label>Material de Oficina - $10</label>
+        </li>
+        <li style="margin-bottom:10px;">
+            <input type="checkbox" data-precio="5" onchange="
+                total=parseFloat(totalSpan.innerText);
+                this.checked ? total+=5 : total-=5;
+                totalSpan.innerText=total;
+            "> <label>Papeles - $5</label>
+        </li>
+        <li style="margin-bottom:10px;">
+            <input type="checkbox" data-precio="15" onchange="
+                total=parseFloat(totalSpan.innerText);
+                this.checked ? total+=15 : total-=15;
+                totalSpan.innerText=total;
+            "> <label>Material de Artes - $15</label>
+        </li>
+        <li style="margin-bottom:10px;">
+            <input type="checkbox" data-precio="8" onchange="
+                total=parseFloat(totalSpan.innerText);
+                this.checked ? total+=8 : total-=8;
+                totalSpan.innerText=total;
+            "> <label>Material de Escritura - $8</label>
+        </li>
+    </ul>
+
+    <p style="font-weight:bold; font-size:1.2em;">Total: $<span id="total">0</span></p>
+
+    <p style="text-align:center; margin-top:20px;">
+        <a href="#" style="background-color:#4CAF50; color:white; padding:10px 20px; text-decoration:none; border-radius:5px;"
+           onclick="
+            let productos = [];
+            document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+                if(cb.checked) productos.push(cb.parentNode.innerText.trim());
+            });
+            window.location.href='mailto:papelerialaranita04@gmail.com?subject=Ticket de Compra&body=' + encodeURIComponent('Quiero comprar:\n' + productos.join('\n') + '\nTotal: $' + document.getElementById('total').innerText);
+        ">Hacer pedido</a>
+    </p>
+
+    <script>
+        var totalSpan = document.getElementById('total');
+        totalSpan.innerText = 0;
+    </script>
+</div>
+

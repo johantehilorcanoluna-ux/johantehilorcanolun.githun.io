@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papelería "La Ranita"</title>
+    <style>
+        body {
+            font-family: "Comic Sans MS", Arial, sans-serif;
+            background: linear-gradient(#EAF9FF, #FFFFFF);
+            color: #3A3A3A;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #6ECFF6;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0px white;
+        }
+
+        h3, h4 {
+            color: #5A6A8A;
+        }
+
+        /* Contenedor principal */
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+            padding: 20px;
+            background: #FFFFFFCC;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px rgba(140, 190, 255, 0.4);
+        }
+
+        /* Navegación */
+        nav p {
+            color: #77A8E0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav {
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 20px;
+            margin: 10px auto;
+            width: 250px;
+            background-color: #BEE8FF;
+            color: #346799;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: 0.6s;
+            border: 2px solid #87D2FF;
+        }
+
+        nav a:hover {
+            background-color: #D6F4FF;
+            box-shadow: 0px 6px 12px rgba(120, 180, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        img {
+            animation: suave 3s infinite alternate;
+        }
+
+        @keyframes suave {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-8px); }
+        }
+
+        marquee {
+            background: #BEE8FF;
+            padding: 10px;
+            border-radius: 50px;
+            color: #5a8ccf;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(100, 160, 255, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <center><img src="cina.png" ALIGN="center" width="300" height="300"></center>
+
+        <marquee><h1> 🐇💌 PAPELERÍA CINNAMOROLLANDIA 💌🐇 </h1></marquee>
+        <br><br>
+
+        <h3><center>Bienvenido a la Papelería Cinnamorollandia.</center></h3>
+
+        <h3>En nuestra papelería podrás encontrar una variedad de productos 
+        <br>con los cuales lograrás explotar tu creatividad al máximo.</h3>
+    </header>
+
+    <div class="container">
+        <nav>
+            <p>🌟 ESTAS SON LAS CATEGORÍAS DE NUESTROS PRODUCTOS 🌟</p>
+            <a href="2.html" target="CONTENIDO">MATERIAL DE OFICINA</a>
+            <a href="3.html" target="CONTENIDO">MATERIAL DE PAPELES</a>
+            <a href="5.html" target="CONTENIDO">MATERIAL DE ARTES</a>
+            <a href="4.html" target="CONTENIDO">MATERIAL DE ESCRITURA</a>
+        </nav>
+
+        <h4>En Cinnamorollandia creemos que cada hoja en blanco es una oportunidad para crear. 
+        <br>Explora nuestro mundo lleno de color y ternura con todo lo necesario para tus proyectos.</h4>
+
+        <h4>Con compromiso hacia la calidad y el servicio al cliente, estamos aquí para ofrecerte 
+        la mejor experiencia posible. ¡Déjate inspirar al estilo Cinnamoroll! 💙🐰</h4>
+    </div>
+
+</body>
+</html>

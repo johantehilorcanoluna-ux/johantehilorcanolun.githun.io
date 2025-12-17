@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <title>Papelería "Rosa Creativa"</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe0f0;
+            color: #4a003d;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #ff4fa7;
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        nav {
+            background-color: #ff80c8;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .contenedor {
+            padding: 25px;
+        }
+
+        h2 {
+            color: #cc0275;
+        }
+
+        .producto {
+            background-color: #ffd6eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 6px solid #ff4fa7;
+            border-radius: 8px;
+        }
+
+        .producto img {
+            width: 150px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff4fa7;
+            color: white;
+            padding: 10px 18px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e60073;
+        }
+
+        footer {
+            background-color: #ff4fa7;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        #ticket {
+            background-color: white;
+            padding: 20px;
+            margin: 25px;
+            border: 2px dashed #ff4fa7;
+            display: none;
+        }
+
+        .eliminar {
+            background-color: #ff80c8;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .eliminar:hover {
+            background-color: #ff4fa7;
+        }
+
+        #total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #cc0275;
+        }
+
+        #confirmar {
+            margin-top: 15px;
+            background-color: #cc0275;
+            padding: 10px 20px;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #confirmar:hover {
+            background-color: #99045a;
+        }
+
+    </style>
+
+    <script>
+        let total = 0;
+
+        function actualizarTotal() {
+            document.getElementById("total").textContent = "Total: $" + total;
+        }
+
+        function agregarProducto(nombre, precio) {
+            let ticket = document.getElementById("ticket");
+            let lista = document.getElementById("listaTicket");
+
+            let item = document.createElement("li");
+            item.textContent = nombre + " - $" + precio;
+
+            // Botón eliminar
+            let botonEliminar = document.createElement("button");
+            botonEliminar.textContent = "X";
+            botonEliminar.className = "eliminar";
+
+            botonEliminar.onclick = function () {
+                item.remove();
+                total -= precio;
+                actualizarTotal();
+
+                if (lista.children.length === 0) {
+                    ticket.style.display = "none";
+                }
+            };
+
+            item.appendChild(botonEliminar);
+            lista.appendChild(item);
+
+            total += precio;
+            actualizarTotal();
+
+            ticket.style.display = "block";
+        }
+
+        function confirmarCompra() {
+            window.location.href = "gracias.html";
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Papelería "Rosa Creativa"</h1>
+        <p>Todo lo que necesitas para tus ideas ✨</p>
+    </header>
+
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Productos</a>
+        <a href="#">Ofertas</a>
+        <a href="#">Contacto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <h2>Productos Destacados</h2>
+
+        <div class="producto">
+            <img src="https://i.imgur.com/8a5ZQy5.png" alt="Cuadernos">
+            <h3>Cuadernos Decorados</h3>
+            <p>Cuadernos de diferentes colores y estilos para la escuela o la oficina.</p>
+            <button class="btn" onclick="agregarProducto('Cuaderno Decorado', 45)">Agregar al ticket</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://i.imgur.com/2xnP6iP.png" alt="Bolígrafos">
+            <h3>Bolígrafos Gel Rosa</h3>
+            <p>Escritura suave y colores brillantes ideales para apuntes creativos.</p>
+            <button class="btn" onclick="agregarProducto('Bolígrafo Gel Rosa', 20)">Agregar al ticket</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://i.imgur.com/ikY1mL0.png" alt="Stickers">
+            <h3>Set de Stickers</h3>
+            <p>Stickers decorativos para agendas, cartas y manualidades.</p>
+            <button class="btn" onclick="agregarProducto('Set de Stickers', 30)">Agregar al ticket</button>
+        </div>
+
+        <div class="producto">
+            <img src="https://i.imgur.com/wbSGclD.png" alt="Resaltadores">
+            <h3>Resaltadores Pastel</h3>
+            <p>Colores suaves ideales para subrayar sin opacar el texto.</p>
+            <button class="btn" onclick="agregarProducto('Resaltadores Pastel', 28)">Agregar al ticket</button>
+        </div>
+
+    </div>
+
+    <div id="ticket">
+        <h3>🧾 Ticket de compra</h3>
+        <ul id="listaTicket"></ul>
+        <p id="total">Total: $0</p>
+
+        <button id="confirmar" onclick="confirmarCompra()">Confirmar compra</button>
+    </div>
+
+    <footer>
+        <p>© 2025 Papelería Rosa Creativa - Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>
